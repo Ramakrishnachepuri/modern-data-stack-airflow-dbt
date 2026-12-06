@@ -1,0 +1,49 @@
+name: nyc_taxi
+version: "1.0.0"
+config-version: 2
+profile: nyc_taxi
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # Partition to (re)process, e.g. --vars '{month: 2024-01}'.
+  # When null, incremental models process every month present in raw.
+  month: null
+  # dim_date spine
+  date_spine_start: "2009-01-01"
+  date_spine_end: "2030-12-31"
+  # Trips longer than this are treated as meter errors
+  max_trip_hours: 24
+
+models:
+  nyc_taxi:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  nyc_taxi:
+    +schema: reference
+    taxi_zone_lookup:
+      +column_types:
+        LocationID: integer
+        Borough: varchar
+        Zone: varchar
+        service_zone: varchar
+    payment_types:
+      +column_types: {payment_type_id: integer, payment_type_name: varchar}
+    rate_codes:
+      +column_types: {rate_code_id: integer, rate_code_name: varchar}
+    vendors:
+      +column_types: {vendor_id: integer, vendor_name: varchar}

@@ -1,0 +1,14 @@
+version: 2
+
+seeds:
+  - name: taxi_zone_lookup
+    description: >
+      Official TLC taxi zone lookup
+      (https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv).
+      Refresh with `make refresh-zones`.
+  - name: payment_types
+    description: payment_type codes from the TLC yellow taxi data dictionary (March 18, 2025).
+  - name: rate_codes
+    description: RatecodeID codes from the TLC yellow taxi data dictionary (March 18, 2025).
+  - name: vendors
+    description: VendorID codes from the TLC yellow taxi data dictionary (March 18, 2025).

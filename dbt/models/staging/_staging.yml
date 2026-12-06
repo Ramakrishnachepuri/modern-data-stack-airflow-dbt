@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_tlc__yellow_trips
+    description: Typed, renamed yellow taxi trips. One row per raw record; nothing filtered.
+    columns:
+      - name: trip_id
+        description: md5 surrogate key over the source month and the trip's identifying fields.
+        data_tests: [not_null]
+      - name: source_month
+        data_tests: [not_null]
+      - name: pickup_at
+        data_tests: [not_null]
+
+  - name: stg_reference__taxi_zones
+    description: TLC taxi zone lookup (seed).
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]
+      - name: borough
+        data_tests: [not_null]
+
+  - name: stg_reference__payment_types
+    description: Payment type codes from the TLC yellow trip data dictionary (March 2025).
+    columns:
+      - name: payment_type_id
+        data_tests: [unique, not_null]
+
+  - name: stg_reference__rate_codes
+    description: Rate codes from the TLC yellow trip data dictionary (March 2025).
+    columns:
+      - name: rate_code_id
+        data_tests: [unique, not_null]
+
+  - name: stg_reference__vendors
+    description: TPEP vendor codes from the TLC yellow trip data dictionary (March 2025).
+    columns:
+      - name: vendor_id
+        data_tests: [unique, not_null]

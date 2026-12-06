@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: tlc
+    description: Raw NYC TLC yellow taxi trip records, loaded month by month by pipeline/load.py.
+    schema: raw
+    loaded_at_field: loaded_at
+    freshness:
+      warn_after: {count: 45, period: day}
+    tables:
+      - name: yellow_trips
+        description: >
+          One row per trip as published by the TLC, partitioned by `source_month`
+          (the YYYY-MM of the file it came from). Column names are lower-cased;
+          columns missing from older/newer files are NULL.
+        columns:
+          - name: source_month
+            description: Partition key (YYYY-MM) of the source parquet file.
+            data_tests: [not_null]
+          - name: source_file
+            data_tests: [not_null]
+          - name: loaded_at
+            data_tests: [not_null]
+          - name: tpep_pickup_datetime
+            data_tests: [not_null]

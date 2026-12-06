@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_trips__validated
+    description: >
+      Every staged trip with boolean data-quality flags, a single
+      `rejection_reason` (first rule that failed, in priority order) and
+      `is_valid`. Negative amounts are TLC refunds/voids/adjustments; they are
+      excluded from revenue facts rather than netted.
+    columns:
+      - name: trip_id
+        data_tests: [not_null]
+      - name: rejection_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [duplicate, pickup_outside_file_month, invalid_duration, negative_amount, missing_zone]
+      - name: is_valid
+        data_tests: [not_null]

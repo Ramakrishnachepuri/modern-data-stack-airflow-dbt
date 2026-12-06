@@ -1,0 +1,6 @@
+# Runtime dependencies for the extract/load/quality code and dbt.
+# Versions are the ones this project was built and tested with.
+duckdb==2.0.1
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+requests==2.34.2

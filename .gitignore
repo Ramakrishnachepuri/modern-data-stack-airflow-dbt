@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Data (only the small CI sample under data/sample/ is committed)
+data/landing/
+data/warehouse/
+*.duckdb
+*.duckdb.wal
+*.part
+reports/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+logs/
+
+# Airflow
+airflow.db
+airflow.cfg
+webserver_config.py
+standalone_admin_password.txt
+
+# Misc
+.env
+.DS_Store
+.idea/
+.vscode/

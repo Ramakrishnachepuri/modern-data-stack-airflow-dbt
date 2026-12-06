@@ -1,0 +1,22 @@
+[project]
+name = "modern-data-stack-airflow-dbt"
+version = "0.1.0"
+description = "Batch ELT of NYC TLC taxi data with Airflow, dbt and DuckDB"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["dbt/target", "dbt/dbt_packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pipeline", "tests"]
+known-third-party = ["airflow"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

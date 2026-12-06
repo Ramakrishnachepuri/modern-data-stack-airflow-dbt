@@ -54,9 +54,9 @@ jobs:
           --dbt-target ci
       - name: Re-run the same month (idempotency check)
         run: |
-          before=$(python -c "import duckdb; print(duckdb.connect('$DUCKDB_PATH', read_only=True).sql('select count(*) from marts.fct_trips').fetchone()[0])")
+          before=$(python -c "import duckdb; print(duckdb.connect('$DUCKDB_PATH', read_only=True).execute('select count(*) from marts.fct_trips').fetchone()[0])")
           python -m pipeline.run --month 2024-01 --source-file data/sample/yellow_tripdata_2024-01_sample.parquet --dbt-target ci
-          after=$(python -c "import duckdb; print(duckdb.connect('$DUCKDB_PATH', read_only=True).sql('select count(*) from marts.fct_trips').fetchone()[0])")
+          after=$(python -c "import duckdb; print(duckdb.connect('$DUCKDB_PATH', read_only=True).execute('select count(*) from marts.fct_trips').fetchone()[0])")
           echo "fct_trips rows: before=$before after=$after"
           test "$before" = "$after"
       - name: dbt build (full DAG of models + tests)
